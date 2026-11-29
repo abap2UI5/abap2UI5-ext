@@ -30,7 +30,7 @@ its generated branch `cloud`), nothing of them belongs here.
 ## Rules
 
 - **The code is frozen.** It is the core's `src/99` at the time of each move
-  (it differs in five places, listed below). Do not refactor,
+  (it differs in six places, listed below). Do not refactor,
   extend or restyle it; fix only what stops it from activating against a
   current abap2UI5 release. New utilities belong in
   [abap-util](https://github.com/abap-util/abap-util), a new popup in
@@ -53,6 +53,11 @@ its generated branch `cloud`), nothing of them belongs here.
   - The view builder and the popups call `z2ui5_cl_util` where they
     called a `FROZEN-ONLY` symbol of `z2ui5_cl_ui5_util_context`
     (2026-11-28, the dependency rule below) - same method, same code.
+  - `z2ui5_cl_pop_get_range` and `_get_range_m` type their ranges and
+    filters with `z2ui5_cl_util=>ty_t_range` / `ty_t_filter_multi`
+    (2026-11-29): the core dropped those types from
+    `z2ui5_cl_ui5_util_context` (abap2UI5/abap2UI5#3102), and the ones of
+    `z2ui5_cl_util` have the same fields.
   - `z2ui5_cl_util_ext=>lock_set_wait` pauses between two tries with the
     function module `ENQUE_SLEEP`, called by name, where it had
     `WAIT UP TO` (2026-11-22): `WAIT` is no statement of ABAP Cloud, and a
