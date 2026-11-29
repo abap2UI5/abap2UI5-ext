@@ -37,7 +37,6 @@
     "src/02/z2ui5_cl_pop_get_range_m.clas.abap|event-arg-single-row-table|||`${NAME}`": 1,
     "src/02/z2ui5_cl_pop_get_range_m.clas.abap|event-on-disabled-control|sap.m.MultiInput|valueHelpRequest|": 1,
     "src/02/z2ui5_cl_pop_get_range_m.clas.abap|member-too-new|sap.m.List|noData|": 1,
-    "src/02/z2ui5_cl_pop_get_range_m.clas.abap|non-released-api||src/00/03|z2ui5_cl_ui5_util_context": 1,
     "src/02/z2ui5_cl_pop_html.clas.abap|missing-on-navigated-branch|||": 1,
     "src/02/z2ui5_cl_pop_html.clas.abap|unescaped-text-in-attribute||content|html": 1,
     "src/02/z2ui5_cl_pop_html.clas.abap|unescaped-text-in-attribute||text|button_text_confirm": 1,

@@ -21,7 +21,7 @@ CLASS z2ui5_cl_pop_get_range DEFINITION PUBLIC.
 
     TYPES:
       BEGIN OF ty_s_result,
-        t_range         TYPE z2ui5_cl_ui5_util_context=>ty_t_range,
+        t_range         TYPE z2ui5_cl_util=>ty_t_range,
         check_confirmed TYPE abap_bool,
       END OF ty_s_result.
 
