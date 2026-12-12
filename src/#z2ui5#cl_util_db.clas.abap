@@ -206,24 +206,27 @@ CLASS /z2ui5/cl_util_db IMPLEMENTATION.
 
   METHOD save.
 
+    " declared up front, not inline: the importing parameter is named data, and
+    " abaplint (2.120.142) reads INTO @DATA( ... ) as a write to that parameter
     DATA lv_id TYPE /z2ui5/t_91-id.
+
+    DATA temp2 TYPE string.
     DATA temp5 TYPE string.
     DATA temp6 TYPE string.
-    DATA temp2 TYPE string.
     DATA temp3 TYPE string.
     DATA temp18 TYPE /z2ui5/t_91.
     DATA ls_db LIKE temp18.
-    temp5 = handle3.
-    temp6 = handle2.
-    temp2 = handle.
+    temp2 = handle3.
+    temp5 = handle2.
+    temp6 = handle.
     temp3 = uname.
     SELECT SINGLE id
       FROM /z2ui5/t_91 INTO lv_id
        WHERE
         uname = temp3
-        AND handle = temp2
-        AND handle2 = temp6 "#EC WARNOK
-        AND handle3 = temp5 ##SUBRC_OK.
+        AND handle = temp6
+        AND handle2 = temp5 "#EC WARNOK
+        AND handle3 = temp2 ##SUBRC_OK.
 
     CLEAR temp18.
     temp18-uname = uname.
