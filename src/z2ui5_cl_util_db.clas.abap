@@ -158,6 +158,10 @@ CLASS z2ui5_cl_util_db IMPLEMENTATION.
 
   METHOD save.
 
+    " declared up front, not inline: the importing parameter is named data, and
+    " abaplint (2.120.142) reads INTO @DATA( ... ) as a write to that parameter
+    DATA lv_id TYPE z2ui5_t_91-id.
+
     SELECT SINGLE id
       FROM z2ui5_t_91
        WHERE
@@ -165,7 +169,7 @@ CLASS z2ui5_cl_util_db IMPLEMENTATION.
         AND handle = @handle
         AND handle2 = @handle2 "#EC WARNOK
         AND handle3 = @handle3
-      INTO @DATA(lv_id) ##SUBRC_OK.
+      INTO @lv_id ##SUBRC_OK.
 
     DATA(ls_db) = VALUE z2ui5_t_91(
         uname   = uname
