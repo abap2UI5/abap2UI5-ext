@@ -57,8 +57,9 @@ The objects were part of abap2UI5 itself (its package `src/99`) up to release
 | abap2UI5 | this repository |
 |---|---|
 | up to 1.148.0 | not needed - every object is in the core |
-| 1.149.0 | only the utilities are missing from the core; the rest of this repository would collide with it |
-| after 1.149.0 | pull it, if something on the system still uses one of the objects |
+| 1.149.0 | only the utilities are missing from the core; the rest of this repository would collide with it - pull its tag `1.150.0`, which holds the utilities only |
+| 1.150.0, 1.151.0 | `main` does not activate: `z2ui5_cl_util` calls the core's ajson and S-RTTI by the names they have from 1.152.0 on (`z2ui5_cl_ui5_ajs`, `z2ui5_cl_ui5_srt_type`) - pull its tag `1.151.0`, which still calls them by their former names |
+| 1.152.0 and later | pull `main`, if something on the system still uses one of the objects |
 
 When an update of abap2UI5 removes these objects from its package, pull this
 repository **before** you let abapGit delete them there - or let it delete
