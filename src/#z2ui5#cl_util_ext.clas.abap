@@ -995,8 +995,8 @@ CLASS /z2ui5/cl_util_ext IMPLEMENTATION.
     DATA lv_tabname TYPE c LENGTH 16.
     DATA lr_ddfields TYPE REF TO data.
     TYPES ty_c30 TYPE c LENGTH 30.
-    TYPES temp1 TYPE STANDARD TABLE OF ty_c30 WITH DEFAULT KEY.
-DATA names TYPE temp1.
+    TYPES temp2 TYPE STANDARD TABLE OF ty_c30 WITH DEFAULT KEY.
+DATA names TYPE temp2.
     FIELD-SYMBOLS <any> TYPE any.
     FIELD-SYMBOLS <field> TYPE simple.
     FIELD-SYMBOLS <ddfields> TYPE ANY TABLE.
@@ -1278,8 +1278,8 @@ DATA names TYPE temp1.
 
   METHOD bus_search_help_read.
 
-    TYPES temp2 TYPE TABLE OF string.
-DATA lt_result_tab TYPE temp2.
+    TYPES temp3 TYPE TABLE OF string.
+DATA lt_result_tab TYPE temp3.
     DATA ls_comp       TYPE abap_componentdescr.
     DATA lt_comps      TYPE abap_component_tab.
     DATA lo_datadescr  TYPE REF TO cl_abap_datadescr.
@@ -2199,8 +2199,8 @@ DATA lt_result_tab TYPE temp2.
   METHOD bal_search.
       DATA lo_filter TYPE REF TO object.
       DATA lo_db TYPE REF TO object.
-      TYPES temp3 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_logs TYPE temp3.
+      TYPES temp4 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_logs TYPE temp4.
       DATA lv_class TYPE string.
           DATA temp39 TYPE string.
           DATA lv_obj_f LIKE temp39.
@@ -2459,8 +2459,8 @@ DATA lt_logs TYPE temp3.
     DATA lv_cutoff LIKE temp50.
       DATA lo_filter_c TYPE REF TO object.
       DATA lo_db_c TYPE REF TO object.
-      TYPES temp4 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_logs_c TYPE temp4.
+      TYPES temp5 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_logs_c TYPE temp5.
       DATA lv_cls TYPE string.
           DATA temp51 TYPE string.
           DATA lv_sub_c LIKE temp51.
@@ -2607,12 +2607,12 @@ TYPES BEGIN OF ty_item.
 TYPES log_item_number TYPE i.
 TYPES item TYPE REF TO object.
 TYPES END OF ty_item.
-      TYPES temp5 TYPE STANDARD TABLE OF ty_item.
-DATA lt_items TYPE temp5.
+      TYPES temp6 TYPE STANDARD TABLE OF ty_item.
+DATA lt_items TYPE temp6.
       DATA lo_filter TYPE REF TO object.
       DATA lo_db TYPE REF TO object.
-      TYPES temp6 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_logs TYPE temp6.
+      TYPES temp7 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_logs TYPE temp7.
       DATA lv_text TYPE string.
       DATA lv_class TYPE string.
       DATA lv_severity TYPE c LENGTH 1.
@@ -2927,8 +2927,8 @@ DATA lt_logs TYPE temp6.
   METHOD bal_update.
       DATA lo_filter TYPE REF TO object.
       DATA lo_db TYPE REF TO object.
-      TYPES temp7 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_logs TYPE temp7.
+      TYPES temp8 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_logs TYPE temp8.
       DATA lv_class TYPE string.
           DATA lo_log LIKE LINE OF lt_logs.
           FIELD-SYMBOLS <temp11> LIKE LINE OF lt_logs.
@@ -3044,8 +3044,8 @@ DATA lt_logs TYPE temp7.
   METHOD bal_delete.
       DATA lo_filter TYPE REF TO object.
       DATA lo_db TYPE REF TO object.
-      TYPES temp8 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_logs TYPE temp8.
+      TYPES temp9 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_logs TYPE temp9.
       DATA lv_class TYPE string.
           DATA lo_log LIKE LINE OF lt_logs.
       DATA lv_fm TYPE string.
@@ -3115,8 +3115,8 @@ DATA lt_logs TYPE temp8.
 
   METHOD tr_get_objects.
           DATA lo_transport TYPE REF TO object.
-          TYPES temp9 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_objects_c TYPE temp9.
+          TYPES temp10 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_objects_c TYPE temp10.
           DATA lv_xco TYPE string.
           DATA temp55 TYPE string.
           DATA lv_trkorr_c LIKE temp55.
@@ -3229,8 +3229,8 @@ DATA lt_objects_c TYPE temp9.
           DATA lo_filter_tr TYPE REF TO object.
           DATA lo_status_f TYPE REF TO object.
           DATA lo_owner_f TYPE REF TO object.
-          TYPES temp10 TYPE STANDARD TABLE OF REF TO object.
-DATA lt_transports TYPE temp10.
+          TYPES temp11 TYPE STANDARD TABLE OF REF TO object.
+DATA lt_transports TYPE temp11.
           DATA temp57 TYPE string.
           DATA temp13 TYPE string.
           DATA lv_user_c LIKE temp57.
@@ -3420,12 +3420,12 @@ DATA lt_transports TYPE temp10.
           DATA temp60 TYPE string.
           DATA lo_props_r TYPE REF TO object.
           DATA lv_status_c TYPE string.
-          DATA temp1 TYPE xsdboolean.
+          DATA temp2 TYPE xsdboolean.
     DATA lv_trkorr TYPE c LENGTH 20.
     DATA lv_status TYPE c LENGTH 1.
         DATA lv_tab TYPE string.
         DATA lv_where TYPE string.
-        DATA temp2 TYPE xsdboolean.
+        DATA temp3 TYPE xsdboolean.
 
     IF /z2ui5/cl_util=>context_check_abap_cloud( ) IS NOT INITIAL.
       " Cloud: use XCO_CP_CTS
@@ -3443,8 +3443,8 @@ DATA lt_transports TYPE temp10.
           CALL METHOD lo_props_r->(`GET_STATUS`)
             RECEIVING
               rv_status = lv_status_c.
-          temp1 = boolc( lv_status_c = `RELEASED` OR lv_status_c = `R` ).
-          result = temp1.
+          temp2 = boolc( lv_status_c = `RELEASED` OR lv_status_c = `R` ).
+          result = temp2.
         CATCH cx_root.
           result = abap_false.
       ENDTRY.
@@ -3461,8 +3461,8 @@ DATA lt_transports TYPE temp10.
         SELECT SINGLE trstatus
           FROM (lv_tab) INTO lv_status
           WHERE (lv_where).
-        temp2 = boolc( lv_status = `R` ).
-        result = temp2.
+        temp3 = boolc( lv_status = `R` ).
+        result = temp3.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -4322,7 +4322,7 @@ DATA lt_transports TYPE temp10.
     DATA ls_exception  TYPE abap_func_excpbind.
     DATA lv_function   TYPE string.
         DATA lv_type_name TYPE string.
-        DATA temp3 TYPE xsdboolean.
+        DATA temp4 TYPE xsdboolean.
 
     TRY.
         lv_type_name = `SEQG3`.
@@ -4393,8 +4393,8 @@ DATA lt_transports TYPE temp10.
           PARAMETER-TABLE lt_param
           EXCEPTION-TABLE lt_exception.
 
-        temp3 = boolc( sy-subrc = 0 AND lv_subrc = 0 ).
-        result = temp3.
+        temp4 = boolc( sy-subrc = 0 AND lv_subrc = 0 ).
+        result = temp4.
 
       CATCH cx_root.
         result = abap_false.
@@ -4408,7 +4408,7 @@ DATA lt_transports TYPE temp10.
     DATA lv_field    TYPE c LENGTH 10.
     DATA lv_value    TYPE c LENGTH 40.
     DATA lv_activity TYPE c LENGTH 2.
-    DATA temp4 TYPE xsdboolean.
+    DATA temp5 TYPE xsdboolean.
 
     lv_object   = object.
     lv_field    = field.
@@ -4419,8 +4419,8 @@ DATA lt_transports TYPE temp10.
       ID lv_field FIELD lv_value
       ID 'ACTVT' FIELD lv_activity.
 
-    temp4 = boolc( sy-subrc = 0 ).
-    result = temp4.
+    temp5 = boolc( sy-subrc = 0 ).
+    result = temp5.
 
   ENDMETHOD.
 
@@ -5054,7 +5054,7 @@ DATA lt_transports TYPE temp10.
     DATA lt_exception  TYPE abap_func_excpbind_tab.
     DATA ls_exception  TYPE abap_func_excpbind.
     DATA lv_function   TYPE string.
-        DATA temp5 TYPE xsdboolean.
+        DATA temp6 TYPE xsdboolean.
 
     TRY.
         LOOP AT t_param INTO ls_lock_param.
@@ -5075,8 +5075,8 @@ DATA lt_transports TYPE temp10.
           PARAMETER-TABLE lt_param
           EXCEPTION-TABLE lt_exception.
 
-        temp5 = boolc( sy-subrc = 0 ).
-        result = temp5.
+        temp6 = boolc( sy-subrc = 0 ).
+        result = temp6.
 
       CATCH cx_root.
         result = abap_false.
@@ -5098,21 +5098,21 @@ DATA lt_transports TYPE temp10.
 
   METHOD cal_is_weekend.
 
-    DATA temp6 TYPE xsdboolean.
-    temp6 = boolc( cal_get_weekday( date ) >= 6 ).
-    result = temp6.
+    DATA temp7 TYPE xsdboolean.
+    temp7 = boolc( cal_get_weekday( date ) >= 6 ).
+    result = temp7.
 
   ENDMETHOD.
 
   METHOD cal_is_workday.
-    DATA temp7 TYPE xsdboolean.
+    DATA temp8 TYPE xsdboolean.
 
     IF calendar_id IS NOT INITIAL.
       /z2ui5/cl_util=>x_raise( `cal_is_workday: factory calendar support is not yet implemented` ).
     ENDIF.
 
-    temp7 = boolc( cal_is_weekend( date ) = abap_false ).
-    result = temp7.
+    temp8 = boolc( cal_is_weekend( date ) = abap_false ).
+    result = temp8.
 
   ENDMETHOD.
 

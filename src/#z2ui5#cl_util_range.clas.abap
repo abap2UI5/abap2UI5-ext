@@ -207,7 +207,7 @@ CLASS /z2ui5/cl_util_range IMPLEMENTATION.
   METHOD get_sql.
 
     FIELD-SYMBOLS <lt_range> TYPE STANDARD TABLE.
-    DATA temp1 TYPE xsdboolean.
+    DATA temp3 TYPE xsdboolean.
     FIELD-SYMBOLS <ls_range_item> TYPE ANY.
       FIELD-SYMBOLS <lv_sign> TYPE any.
       FIELD-SYMBOLS <lv_option> TYPE any.
@@ -215,8 +215,8 @@ CLASS /z2ui5/cl_util_range IMPLEMENTATION.
       FIELD-SYMBOLS <lv_high> TYPE any.
     ASSIGN me->mr_range->* TO <lt_range>.
 
-    temp1 = boolc( <lt_range> IS INITIAL ).
-    IF temp1 = abap_true.
+    temp3 = boolc( <lt_range> IS INITIAL ).
+    IF temp3 = abap_true.
       RETURN.
     ENDIF.
 

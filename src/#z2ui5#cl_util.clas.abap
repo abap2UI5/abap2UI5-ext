@@ -1490,20 +1490,20 @@ CLASS /z2ui5/cl_util IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD check_bound_a_not_initial.
-    DATA temp1 TYPE xsdboolean.
+    DATA temp5 TYPE xsdboolean.
 
     IF val IS NOT BOUND.
       result = abap_false.
       RETURN.
     ENDIF.
-    temp1 = boolc( check_unassign_initial( val ) = abap_false ).
-    result = temp1.
+    temp5 = boolc( check_unassign_initial( val ) = abap_false ).
+    result = temp5.
 
   ENDMETHOD.
 
   METHOD check_unassign_initial.
     FIELD-SYMBOLS <any> TYPE data.
-    DATA temp2 TYPE xsdboolean.
+    DATA temp6 TYPE xsdboolean.
 
     IF val IS INITIAL.
       result = abap_true.
@@ -1512,8 +1512,8 @@ CLASS /z2ui5/cl_util IMPLEMENTATION.
 
     ASSIGN val->* TO <any>.
 
-    temp2 = boolc( <any> IS INITIAL ).
-    result = temp2.
+    temp6 = boolc( <any> IS INITIAL ).
+    result = temp6.
 
   ENDMETHOD.
 
@@ -1967,10 +1967,10 @@ GET REFERENCE OF <temp199> INTO lr_filter.
     FIELD-SYMBOLS <tab> TYPE STANDARD TABLE.
     DATA lr_row TYPE REF TO data.
 
-    TYPES temp1 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_rows TYPE temp1.
-    TYPES temp2 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_cols TYPE temp2.
+    TYPES temp20 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_rows TYPE temp20.
+    TYPES temp21 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_cols TYPE temp21.
     FIELD-SYMBOLS <temp42> LIKE LINE OF lt_rows.
     DATA temp43 LIKE sy-tabix.
     DATA temp210 LIKE LINE OF lt_cols.
@@ -2101,10 +2101,10 @@ DATA lt_cols TYPE temp2.
   METHOD rtti_check_type_kind_dref.
 
     DATA lv_type_kind TYPE abap_typekind.
-    DATA temp3 TYPE xsdboolean.
+    DATA temp7 TYPE xsdboolean.
     lv_type_kind = cl_abap_datadescr=>get_data_type_kind( val ).
-    temp3 = boolc( lv_type_kind = cl_abap_typedescr=>typekind_dref ).
-    result = temp3.
+    temp7 = boolc( lv_type_kind = cl_abap_typedescr=>typekind_dref ).
+    result = temp7.
 
   ENDMETHOD.
 
@@ -2499,8 +2499,8 @@ DATA lt_cols TYPE temp2.
     DATA lv_search TYPE string.
     DATA lv_search2 TYPE string.
     DATA temp235 TYPE string.
-    TYPES temp3 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_param TYPE temp3.
+    TYPES temp22 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_param TYPE temp22.
     DATA temp236 LIKE LINE OF lt_param.
     DATA lr_param LIKE REF TO temp236.
       DATA lv_name TYPE string.
@@ -3444,10 +3444,10 @@ DATA lt_param TYPE temp3.
     " JS transpilation must use a case-insensitive comparison
     " (e.g. val.toLowerCase().includes(sub.toLowerCase())).
     DATA temp264 TYPE string.
-    DATA temp4 TYPE xsdboolean.
+    DATA temp8 TYPE xsdboolean.
     temp264 = val.
-    temp4 = boolc( temp264 CS sub ).
-    result = temp4.
+    temp8 = boolc( temp264 CS sub ).
+    result = temp8.
 
   ENDMETHOD.
 
@@ -3458,7 +3458,7 @@ DATA lt_param TYPE temp3.
     DATA temp266 TYPE string.
     DATA lv_prefix LIKE temp266.
     DATA lv_len TYPE i.
-    DATA temp5 TYPE xsdboolean.
+    DATA temp9 TYPE xsdboolean.
     temp265 = val.
     lv_val = temp265.
     temp266 = prefix.
@@ -3470,8 +3470,8 @@ DATA lt_param TYPE temp3.
       RETURN.
     ENDIF.
 
-    temp5 = boolc( lv_val(lv_len) = lv_prefix ).
-    result = temp5.
+    temp9 = boolc( lv_val(lv_len) = lv_prefix ).
+    result = temp9.
 
   ENDMETHOD.
 
@@ -3484,7 +3484,7 @@ DATA lt_param TYPE temp3.
     DATA lv_len_suffix TYPE i.
     DATA lv_len_val TYPE i.
     DATA lv_off TYPE i.
-    DATA temp6 TYPE xsdboolean.
+    DATA temp10 TYPE xsdboolean.
     temp267 = val.
     lv_val = temp267.
     temp268 = suffix.
@@ -3498,8 +3498,8 @@ DATA lt_param TYPE temp3.
     ENDIF.
 
     lv_off = lv_len_val - lv_len_suffix.
-    temp6 = boolc( lv_val+lv_off(lv_len_suffix) = lv_suffix ).
-    result = temp6.
+    temp10 = boolc( lv_val+lv_off(lv_len_suffix) = lv_suffix ).
+    result = temp10.
 
   ENDMETHOD.
 
@@ -3524,21 +3524,21 @@ DATA lt_param TYPE temp3.
   METHOD rtti_check_table.
 
     DATA lv_type_kind TYPE abap_typekind.
-    DATA temp7 TYPE xsdboolean.
+    DATA temp11 TYPE xsdboolean.
     lv_type_kind = cl_abap_datadescr=>get_data_type_kind( val ).
-    temp7 = boolc( lv_type_kind = cl_abap_typedescr=>typekind_table ).
-    result = temp7.
+    temp11 = boolc( lv_type_kind = cl_abap_typedescr=>typekind_table ).
+    result = temp11.
 
   ENDMETHOD.
 
   METHOD rtti_check_structure.
         DATA lo_type TYPE REF TO cl_abap_typedescr.
-        DATA temp8 TYPE xsdboolean.
+        DATA temp12 TYPE xsdboolean.
 
     TRY.
         lo_type = cl_abap_typedescr=>describe_by_data( val ).
-        temp8 = boolc( lo_type->kind = cl_abap_typedescr=>kind_struct ).
-        result = temp8.
+        temp12 = boolc( lo_type->kind = cl_abap_typedescr=>kind_struct ).
+        result = temp12.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -3896,11 +3896,11 @@ DATA lt_param TYPE temp3.
 
     DATA temp291 TYPE string.
     DATA lv_val LIKE temp291.
-    DATA temp9 TYPE xsdboolean.
+    DATA temp13 TYPE xsdboolean.
     temp291 = val.
     lv_val = temp291.
-    temp9 = boolc( c_trim( lv_val ) IS INITIAL ).
-    result = temp9.
+    temp13 = boolc( c_trim( lv_val ) IS INITIAL ).
+    result = temp13.
 
   ENDMETHOD.
 
@@ -4059,8 +4059,8 @@ DATA lt_param TYPE temp3.
              key_num TYPE decfloat34,
              idx     TYPE i,
            END OF ty_s_sort_key.
-    TYPES temp4 TYPE STANDARD TABLE OF ty_s_sort_key WITH DEFAULT KEY.
-DATA lt_key TYPE temp4.
+    TYPES temp23 TYPE STANDARD TABLE OF ty_s_sort_key WITH DEFAULT KEY.
+DATA lt_key TYPE temp23.
     DATA lv_numeric TYPE abap_bool.
 
     DATA lv_field TYPE string.
@@ -4291,7 +4291,7 @@ DATA lt_key TYPE temp4.
         DATA lv_date TYPE d.
         DATA temp304 TYPE string.
         DATA lv_check LIKE temp304.
-        DATA temp10 TYPE xsdboolean.
+        DATA temp14 TYPE xsdboolean.
 
     TRY.
         lv_date = conv_string_to_date( val = val format = format ).
@@ -4303,8 +4303,8 @@ DATA lt_key TYPE temp4.
         " ABAP validates dates on assignment — if it passed conv_string_to_date it's valid
         temp304 = lv_date.
         lv_check = temp304.
-        temp10 = boolc( lv_check <> `00000000` ).
-        result = temp10.
+        temp14 = boolc( lv_check <> `00000000` ).
+        result = temp14.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -4351,22 +4351,22 @@ DATA lt_key TYPE temp4.
 
     DATA temp306 TYPE string.
     DATA lv_val LIKE temp306.
-    DATA temp11 TYPE xsdboolean.
+    DATA temp15 TYPE xsdboolean.
     temp306 = val.
     lv_val = temp306.
-    temp11 = boolc( strlen( lv_val ) <= max ).
-    result = temp11.
+    temp15 = boolc( strlen( lv_val ) <= max ).
+    result = temp15.
 
   ENDMETHOD.
 
   " ========== Deep Comparison ==========
 
   METHOD data_equals.
-        DATA temp12 TYPE xsdboolean.
+        DATA temp16 TYPE xsdboolean.
 
     TRY.
-        temp12 = boolc( a = b ).
-        result = temp12.
+        temp16 = boolc( a = b ).
+        result = temp16.
       CATCH cx_root.
         result = abap_false.
     ENDTRY.
@@ -4488,8 +4488,8 @@ DATA lt_key TYPE temp4.
 
     FIELD-SYMBOLS <current> TYPE any.
     FIELD-SYMBOLS <field>   TYPE any.
-    TYPES temp5 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_segments TYPE temp5.
+    TYPES temp24 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_segments TYPE temp24.
     DATA lv_segment LIKE LINE OF lt_segments.
       DATA lv_seg TYPE string.
 
@@ -4518,8 +4518,8 @@ DATA lt_segments TYPE temp5.
 
     FIELD-SYMBOLS <current> TYPE any.
     FIELD-SYMBOLS <field>   TYPE any.
-    TYPES temp6 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_segments TYPE temp6.
+    TYPES temp25 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_segments TYPE temp25.
     DATA lv_last_idx TYPE i.
     DATA lv_segment LIKE LINE OF lt_segments.
       DATA lv_seg TYPE string.
@@ -4790,8 +4790,8 @@ DATA lt_segments TYPE temp6.
     TYPES   clsname    TYPE c LENGTH 30.
     TYPES   refclsname TYPE c LENGTH 30.
     TYPES END OF ty_s_impl.
-    TYPES temp7 TYPE STANDARD TABLE OF ty_s_impl WITH DEFAULT KEY.
-DATA lt_impl TYPE temp7.
+    TYPES temp26 TYPE STANDARD TABLE OF ty_s_impl WITH DEFAULT KEY.
+DATA lt_impl TYPE temp26.
     TYPES BEGIN OF ty_s_key.
     TYPES   intkey TYPE c LENGTH 30.
     TYPES END OF ty_s_key.
